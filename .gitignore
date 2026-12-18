@@ -8,3 +8,5 @@ dist/
 .e2e/
 .cloudflare/
 .dev.vars*
+.codex/
+**/auth.json

@@ -8,7 +8,8 @@
     "verify:e2b": "tsx verify-e2b.mts",
     "check": "tsc --noEmit",
     "build:demo": "npm --prefix demo run build",
-    "test:demo": "npm --prefix demo test"
+    "test:demo": "npm --prefix demo test",
+    "verify:subscription": "tsx verify-subscription.mts"
   },
   "dependencies": {
     "e2b": "2.68.0",

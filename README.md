@@ -73,6 +73,26 @@ cat artifacts/report/summary.md
 
 終了コード1は問題の検出でも返ります。0でも予算内にすべての操作を網羅した保証はありません。レポートがない場合はコンソールログから確認します。結果回収後、成功・失敗にかかわらずサンドボックスを終了します。接続断やコマンドのタイムアウトでは結果を回収できない場合があります。
 
+## ChatGPTサブスクでE2B内のCodexに探索させる
+
+この方式では、アプリ・Chromium・e2e・CodexのすべてをE2B内で動かします。Macはサンドボックスの起動、認証情報の配送、結果回収だけを担当します。Vercel AI GatewayとOpenAIのAPIキーは不要です（E2Bの料金は別途発生します）。
+
+1. 前述のセットアップとE2Bテンプレート作成を完了する。
+2. 手元のCodexを `codex login` でChatGPT認証する。
+3. ファイル形式のログインキャッシュ（通常 `~/.codex/auth.json`）があることを確認する。キーチェーンのみの認証保存にはこのスクリプトは対応していない。
+4. リポジトリのルートから実行する。
+
+```bash
+npm run verify:subscription
+```
+
+`verify-subscription.mts` は実行時にCodexとACPアダプターをE2Bへインストールし、ログインキャッシュを専用ディレクトリへコピーします。ChatGPT認証であることを確認し、APIキーとGatewayキーを空にして探索します。認証情報をテンプレートや結果アーカイブへ含めず、終了時にサンドボックスを破棄します。
+
+この検証は1回の実行を対象にしています。長期運用の認証更新・更新後の認証情報の保存・複数ジョブでの共有は別途設計が必要です。現行のSlack Workerは引き続きAPI Gateway方式で、サブスク方式への切り替えは含みません。Claude Codeでの実行も未検証です。
+
+- [e2eのCodex executor](https://e2e.com/docs/subscriptions#use-your-coding-agent)
+- [OpenAI公式：ヘッドレス環境への認証キャッシュのコピー](https://developers.openai.com/codex/auth#fallback-authenticate-locally-and-copy-your-auth-cache)
+
 ## ローカル確認（APIキー不要）
 
 ```bash
@@ -112,7 +132,9 @@ npm test
 - E2B内のChromiumとアプリの起動
 - モデル呼び出し失敗時のログ回収とサンドボックス終了
 
-AI探索はVercel AI Gatewayのアカウント条件（無料クレジットを使うためのクレジットカード登録）が未充足だったため、計画開始時に `MODEL_PROVIDER_FAILED` で停止しました。キーの発行だけでは利用できない場合があるので、Gatewayの利用枠と請求設定も確認してください。AI探索の完了とSlack経由の通し実行は未確認です。
+AI探索はVercel AI Gatewayのアカウント条件（無料クレジットを使うためのクレジットカード登録）が未充足だったため、計画開始時に `MODEL_PROVIDER_FAILED` で停止しました。キーの発行だけでは利用できない場合があるので、Gatewayの利用枠と請求設定も確認してください。その後、CodexのChatGPT認証を利用して、E2B内の `e2e explore` が3ステップすべて成功し、終了コード0で完了することを確認しました（1分47秒、上限3ステップで終了）。空入力・日本語検索・該当なしの表示と空白の境界値を確認し、検出された不具合は0件でした。認証キャッシュは実行時だけ配送し、OpenAI APIキーもVercel AI Gatewayも使用していません。結果回収とサンドボックス終了も確認済みです。
+
+Claude CodeとSlack経由のサブスク実行、および長期間の認証更新は未検証です。
 
 ## 公式資料
 
