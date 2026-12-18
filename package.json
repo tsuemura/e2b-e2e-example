@@ -9,7 +9,10 @@
     "check": "tsc --noEmit",
     "build:demo": "npm --prefix demo run build",
     "test:demo": "npm --prefix demo test",
-    "verify:subscription": "tsx verify-subscription.mts"
+    "verify:subscription": "tsx verify-subscription.mts",
+    "verify:e2b:bun": "bun run verify-e2b-bun.mts",
+    "build:template:bun": "bun run build-template-bun.mts",
+    "verify:subscription:bun": "bun run verify-subscription-bun.mts"
   },
   "dependencies": {
     "e2b": "2.68.0",
@@ -21,6 +24,7 @@
     "@types/node": "24.10.1"
   },
   "engines": {
-    "node": ">=24.8.0"
+    "node": ">=24.8.0",
+    "bun": ">=1.4.3"
   }
 }

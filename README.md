@@ -93,6 +93,28 @@ npm run verify:subscription
 - [e2eのCodex executor](https://e2e.com/docs/subscriptions#use-your-coding-agent)
 - [OpenAI公式：ヘッドレス環境への認証キャッシュのコピー](https://developers.openai.com/codex/auth#fallback-authenticate-locally-and-copy-your-auth-cache)
 
+## Bunで実行する
+
+Bun 1.4.3以降が必要です。検証にはBun 1.4.5を使用しています。既存のNode.js版を残したまま、Bun用のスクリプトを追加しています。
+
+```bash
+bun install --frozen-lockfile
+cd demo
+bun install --frozen-lockfile
+cd ..
+bun run verify-e2b-bun.mts
+bun run build-template-bun.mts
+bun run verify-subscription-bun.mts
+```
+
+Bun版は `dotenv` をimportせず、`.env` の自動読み込みを使います。TypeScriptもBunが直接実行するため、`tsx` は使いません。既存のNode.js版を併用できるように、これらの依存パッケージ自体はpackage.jsonに残しています。
+
+E2B内でもBunをインストールし、`bun install`、`bun --bun run build`、`bunx --bun e2e explore` を使います。通常の `bun run` はCLIのshebangに従ってNode.jsを使うことがあるため、e2eとViteでは `--bun` を指定します。e2e設定のログに `e2e runtime: Bun 1.4.5` が出ることで実ランタイムを確認できます。
+
+実アカウントで3ステップすべて成功、終了コード0、所要時間1分37秒を確認しました。手元のSDKスクリプトとE2B内のe2eの両方でBun 1.4.5を確認し、結果回収・サンドボックス終了も成功しています。
+
+Codex/ACPの起動互換性のため、E2BのベースイメージはNode.js入りを使います。Node.jsを完全に除去した構成の検証ではありません。Cloudflare CLIの手順も引き続きNode.jsを使います。
+
 ## ローカル確認（APIキー不要）
 
 ```bash
