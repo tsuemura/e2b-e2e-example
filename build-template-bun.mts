@@ -1,9 +1,9 @@
 import { Template, defaultBuildLogger } from 'e2b';
 
 const template = Template()
-  .fromImage('node:24-bookworm')
+  .fromImage('oven/bun:1.4.5-debian')
   .setUser('root')
-  .runCmd('npm install -g bun@1.4.5 --no-audit --no-fund')
+  .runCmd('if command -v node; then echo Node.js-unexpected; exit 1; fi; bun --version')
   .runCmd('mkdir -p /app')
   .copy('./demo/package.json', '/app/package.json')
   .copy('./demo/bun.lock', '/app/bun.lock')
@@ -11,9 +11,10 @@ const template = Template()
   .copy('./demo/e2e.config.ts', '/app/e2e.config.ts')
   .runCmd('cd /app && bun install --frozen-lockfile')
   .runCmd('cd /app && bunx --bun e2e-web install --with-deps chromium')
-  .runCmd('cd /app && bun --bun run build');
+  .runCmd('cd /app && bun --bun run build')
+  .runCmd('if command -v node; then echo Node.js-unexpected; exit 1; fi');
 
-await Template.build(template, 'e2e-explore-bun', {
+await Template.build(template, 'e2e-explore-bun-only', {
   cpuCount: 2,
   memoryMB: 4096,
   onBuildLogs: defaultBuildLogger(),

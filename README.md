@@ -78,7 +78,7 @@ cat artifacts/report/summary.md
 この方式では、アプリ・Chromium・e2e・CodexのすべてをE2B内で動かします。Macはサンドボックスの起動、認証情報の配送、結果回収だけを担当します。Vercel AI GatewayとOpenAIのAPIキーは不要です（E2Bの料金は別途発生します）。
 
 1. 前述のセットアップとE2Bテンプレート作成を完了する。
-2. 手元のCodexを `codex login` でChatGPT認証する。
+2. 手元のCodexをChatGPT認証する（Bun版では下記の直接起動方法を使用）。
 3. ファイル形式のログインキャッシュ（通常 `~/.codex/auth.json`）があることを確認する。キーチェーンのみの認証保存にはこのスクリプトは対応していない。
 4. リポジトリのルートから実行する。
 
@@ -102,6 +102,7 @@ bun install --frozen-lockfile
 cd demo
 bun install --frozen-lockfile
 cd ..
+bun node_modules/@openai/codex/bin/codex.js login
 bun run verify-e2b-bun.mts
 bun run build-template-bun.mts
 bun run verify-subscription-bun.mts
@@ -109,11 +110,20 @@ bun run verify-subscription-bun.mts
 
 Bun版は `dotenv` をimportせず、`.env` の自動読み込みを使います。TypeScriptもBunが直接実行するため、`tsx` は使いません。既存のNode.js版を併用できるように、これらの依存パッケージ自体はpackage.jsonに残しています。
 
-E2B内でもBunをインストールし、`bun install`、`bun --bun run build`、`bunx --bun e2e explore` を使います。通常の `bun run` はCLIのshebangに従ってNode.jsを使うことがあるため、e2eとViteでは `--bun` を指定します。e2e設定のログに `e2e runtime: Bun 1.4.5` が出ることで実ランタイムを確認できます。
+E2Bのベースイメージには `oven/bun:1.4.5-debian` を使い、`bun install`、`bun --bun run build`、`bunx --bun e2e explore` を使います。通常の `bun run` はCLIのshebangに従ってNode.jsを使うことがあるため、e2eとViteでは `--bun` を指定します。e2e設定のログに `e2e runtime: Bun 1.4.5` が出ることで実ランタイムを確認できます。
 
-実アカウントで3ステップすべて成功、終了コード0、所要時間1分37秒を確認しました。手元のSDKスクリプトとE2B内のe2eの両方でBun 1.4.5を確認し、結果回収・サンドボックス終了も成功しています。
+Node.jsをインストールしていないE2B環境で、3ステップすべて成功、終了コード0、所要時間1分43秒を確認しました。手元のSDKスクリプトとE2B内のe2eの両方でBun 1.4.5を確認し、結果回収・サンドボックス終了も成功しています。
 
-Codex/ACPの起動互換性のため、E2BのベースイメージはNode.js入りを使います。Node.jsを完全に除去した構成の検証ではありません。Cloudflare CLIの手順も引き続きNode.jsを使います。
+Bun版のE2B環境にはNode.jsをインストールしません。テンプレート作成前後とCodex/ACPのインストール前後で `command -v node` が失敗することを確認します。Codex CLIはshebang経由ではなく、JavaScriptの起動ファイルをBunで直接実行します。ACPアダプターはe2eと同じ `process.execPath`（Bun）で起動します。
+
+手元でも、次のようにCodexをBunで起動できます。APIキーによるログインではなく、ブラウザでChatGPT認証を完了してください。
+
+```bash
+bun node_modules/@openai/codex/bin/codex.js login
+bun node_modules/@openai/codex/bin/codex.js login status
+```
+
+Cloudflare CLIの手順は別で、Node.jsが必要です。上記のE2B・e2e・Codexの実行には使いません。
 
 ## ローカル確認（APIキー不要）
 
