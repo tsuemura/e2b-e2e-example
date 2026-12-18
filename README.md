@@ -1,0 +1,115 @@
+# E2Bでe2e exploreを動かす
+
+Webアプリ・e2e・Chromiumを同じE2Bサンドボックスに置き、ビルド済みアプリを探索するサンプルです。Slackから呼び出すCloudflare Workers版も含みます。
+
+```text
+手元のCLI または Slack → Workers + Queue
+                           ↓
+                   E2Bサンドボックス
+                   ├─ 検索アプリ（Vite preview）
+                   ├─ e2e explore
+                   └─ Chromium
+```
+
+## 必要なもの
+
+- Node.js 24.8以降とnpm
+- [E2B APIキー](https://console.e2b.dev/?tab=keys)（`e2b_`から始まる値）
+- [Vercel AI Gateway](https://vercel.com/ai-gateway)のAPIキーとモデル利用枠
+
+E2BとAIモデルの料金は別々に発生します。探索は最大3ステップ・5分、サンドボックスは15分に制限しています。
+
+## 1. セットアップ
+
+```bash
+git clone https://github.com/tsuemura/e2b-e2e-example.git
+cd e2b-e2e-example
+npm ci
+npm --prefix demo ci
+cp .env.example .env
+```
+
+`.env` の `E2B_API_KEY` と `AI_GATEWAY_API_KEY` を入力します。`.env` は公開・コミットしません。`E2E_MODEL` は自分のGatewayで利用可能なモデルIDに変更できます。
+
+## 2. E2Bの接続を確認
+
+```bash
+npm run verify:e2b
+```
+
+`hello from e2b` と `Sandbox terminated` が表示されれば接続と終了処理を確認できています。
+
+## 3. テンプレートをビルド
+
+```bash
+npm run build:template
+```
+
+Node.js 24、npm依存関係、ChromiumとOSライブラリを用意し、検索アプリをビルドします。テンプレート名は `e2e-explore-demo`。モデルキーはテンプレートへコピーしません。アプリや設定を変えたら再ビルドしてください。
+
+## 4. 探索を実行
+
+```bash
+npm run explore -- '本の検索を操作し、空入力や日本語入力、該当なしの表示に不具合がないか調べて'
+```
+
+e2eがプレビューサーバーを起動し、同じ環境のChromiumから `http://127.0.0.1:4173` を操作します。この構成では `e2bBrowsers()` は不要です。
+
+## 5. 結果を見る
+
+実行ごとに表示される `artifacts/<時刻>/result.tgz` を展開します。
+
+```bash
+cd artifacts/<表示された時刻>
+tar -xzf result.tgz
+cat artifacts/console.log
+cat artifacts/report/summary.md
+```
+
+- `artifacts/report/report.json`：評価、検出内容、終了理由（`run.explore.ended`）
+- `artifacts/report/results/`：スクリーンショット等の証拠
+- `artifacts/console.log`：起動エラーも含むコンソール出力
+- `artifacts/exit-code.txt`：e2eの終了コード
+
+終了コード1は問題の検出でも返ります。0でも予算内にすべての操作を網羅した保証はありません。レポートがない場合はコンソールログから確認します。結果回収後、成功・失敗にかかわらずサンドボックスを終了します。接続断やコマンドのタイムアウトでは結果を回収できない場合があります。
+
+## ローカル確認（APIキー不要）
+
+```bash
+npm run check
+npm run build:demo
+cd demo
+npx e2e-web install chromium
+npm test
+```
+
+検索アプリのスモークテストは日本語検索・該当なし・空入力の結果を決められた操作で確認します。モデルは呼び出しません。探索の実アカウント検証は別です。
+
+## Slackから呼び出す
+
+[worker/README.md](worker/README.md)を参照してください。Cloudflare Workersが受付、Queuesがバックグラウンド実行、R2が結果保存を担当します。Workers内でCLIを起動するのではなくE2Bのコマンド実行APIを使います。
+
+## 自分のアプリに置き換える
+
+1. `demo/` をアプリのソースに置き換える。
+2. `build-template.mts` のコピー対象・インストール・ビルドを変更する。
+3. `e2e.config.ts` のURLと起動コマンドを変更する。
+4. 必要に応じてテスト専用のDBと環境変数を用意する。
+5. テンプレートを再ビルドし、探索する。
+
+ブランチごとに動かすなら共通ツールだけをテンプレート化し、実行時にソース取得とビルドを行います。モデルキー・GitHubトークンをテンプレートへ埋め込まないでください。同じサンドボックス内のアプリとブラウザはlocalhostで接続できますが、別のサンドボックス同士ではlocalhostを共有できません。
+
+## バージョンと検証
+
+依存関係は各package-lock.jsonで固定しています。NodeのDockerイメージは更新されるタグなので、完全な再現が必要ならdigestも固定してください。
+
+ローカルで型チェック、Viteのビルド、Chromiumによる日本語検索・該当なし・空入力のスモークテスト1件が通ることを確認しました。
+
+実アカウントでのE2Bテンプレート作成・AI探索・Slack経由の通し実行は、認証情報を設定してから検証します。現時点の未検証部分を動作保証するものではありません。
+
+## 公式資料
+
+- [e2e explore](https://e2e.com/docs/explore)
+- [e2e Webアプリの起動](https://e2e.com/docs/web)
+- [E2Bテンプレート](https://docs.e2b.dev/template/quickstart)
+- [E2Bコマンド実行](https://docs.e2b.dev/commands)

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja">
+  <meta charset="UTF-8">
+  <title>本の検索</title>
+  <main>
+    <h1>本の検索</h1>
+    <form id="search">
+      <label>検索語 <input id="query" type="search"></label>
+      <button type="submit">検索</button>
+    </form>
+    <p id="status" role="status"></p>
+    <ul id="results"></ul>
+  </main>
+  <script type="module">
+    const books = ['ソフトウェアテスト入門', '日本語の本', 'JavaScript入門'];
+    const form = document.querySelector('#search');
+    const query = document.querySelector('#query');
+    const results = document.querySelector('#results');
+    const status = document.querySelector('#status');
+    function render() {
+      const matches = books.filter(book => book.includes(query.value.trim()));
+      results.replaceChildren(...matches.map(book => {
+        const li = document.createElement('li');
+        li.textContent = book;
+        return li;
+      }));
+      status.textContent = matches.length ? `${matches.length}件` : '該当する本はありません';
+    }
+    form.addEventListener('submit', event => { event.preventDefault(); render(); });
+    render();
+  </script>
+</html>

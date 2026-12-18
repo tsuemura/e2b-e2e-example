@@ -1,0 +1,25 @@
+{
+  "name": "e2b-e2e-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:template": "tsx build-template.mts",
+    "explore": "tsx run-explore.mts",
+    "verify:e2b": "tsx verify-e2b.mts",
+    "check": "tsc --noEmit",
+    "build:demo": "npm --prefix demo run build",
+    "test:demo": "npm --prefix demo test"
+  },
+  "dependencies": {
+    "e2b": "2.68.0",
+    "dotenv": "17.2.3",
+    "tsx": "4.21.0"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/node": "24.10.1"
+  },
+  "engines": {
+    "node": ">=24.8.0"
+  }
+}
