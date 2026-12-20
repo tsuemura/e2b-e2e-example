@@ -75,23 +75,20 @@ cat artifacts/report/summary.md
 
 ## ChatGPTサブスクでE2B内のCodexに探索させる
 
-この方式では、アプリ・Chromium・e2e・CodexのすべてをE2B内で動かします。Macはサンドボックスの起動、認証情報の配送、結果回収だけを担当します。Vercel AI GatewayとOpenAIのAPIキーは不要です（E2Bの料金は別途発生します）。
+アプリ・Chromium・e2e・CodexをE2B内で動かします。E2BのAPIキーとCodexを利用できるChatGPTアカウントが必要です。
 
-1. 前述のセットアップとE2Bテンプレート作成を完了する。
-2. 手元のCodexをChatGPT認証する（Bun版では下記の直接起動方法を使用）。
-3. ファイル形式のログインキャッシュ（通常 `~/.codex/auth.json`）があることを確認する。キーチェーンのみの認証保存にはこのスクリプトは対応していない。
-4. リポジトリのルートから実行する。
+ChatGPTのセキュリティ設定でデバイスコード認証を有効にし、テンプレート作成後に実行します。
 
 ```bash
 npm run verify:subscription
 ```
 
-`verify-subscription.mts` は実行時にCodexとACPアダプターをE2Bへインストールし、ログインキャッシュを専用ディレクトリへコピーします。ChatGPT認証であることを確認し、APIキーとGatewayキーを空にして探索します。認証情報をテンプレートや結果アーカイブへ含めず、終了時にサンドボックスを破棄します。
+スクリプトはE2B内で `codex login --device-auth` を実行します。表示されたURLをブラウザで開き、コードを入力してください。`Logged in using ChatGPT` が表示されると探索が始まります。認証情報はE2B内で保存され、探索後にサンドボックスごと破棄されます。
 
 この検証は1回の実行を対象にしています。長期運用の認証更新・更新後の認証情報の保存・複数ジョブでの共有は別途設計が必要です。現行のSlack Workerは引き続きAPI Gateway方式で、サブスク方式への切り替えは含みません。Claude Codeでの実行も未検証です。
 
 - [e2eのCodex executor](https://e2e.com/docs/subscriptions#use-your-coding-agent)
-- [OpenAI公式：ヘッドレス環境への認証キャッシュのコピー](https://developers.openai.com/codex/auth#fallback-authenticate-locally-and-copy-your-auth-cache)
+- [OpenAI公式：ヘッドレスデバイスでのログイン](https://learn.chatgpt.com/ja-JP/docs/auth?surface=cli#cli-ヘッドレスデバイスでのログイン)
 
 ## Bunで実行する
 
@@ -102,7 +99,6 @@ bun install --frozen-lockfile
 cd demo
 bun install --frozen-lockfile
 cd ..
-bun node_modules/@openai/codex/bin/codex.js login
 bun run verify-e2b-bun.mts
 bun run build-template-bun.mts
 bun run verify-subscription-bun.mts
@@ -115,13 +111,6 @@ E2Bのベースイメージには `oven/bun:1.4.5-debian` を使い、`bun insta
 Node.jsをインストールしていないE2B環境で、3ステップすべて成功、終了コード0、所要時間1分43秒を確認しました。手元のSDKスクリプトとE2B内のe2eの両方でBun 1.4.5を確認し、結果回収・サンドボックス終了も成功しています。
 
 Bun版のE2B環境にはNode.jsをインストールしません。テンプレート作成前後とCodex/ACPのインストール前後で `command -v node` が失敗することを確認します。Codex CLIはshebang経由ではなく、JavaScriptの起動ファイルをBunで直接実行します。ACPアダプターはe2eと同じ `process.execPath`（Bun）で起動します。
-
-手元でも、次のようにCodexをBunで起動できます。APIキーによるログインではなく、ブラウザでChatGPT認証を完了してください。
-
-```bash
-bun node_modules/@openai/codex/bin/codex.js login
-bun node_modules/@openai/codex/bin/codex.js login status
-```
 
 Cloudflare CLIの手順は別で、Node.jsが必要です。上記のE2B・e2e・Codexの実行には使いません。
 
@@ -164,7 +153,7 @@ npm test
 - E2B内のChromiumとアプリの起動
 - モデル呼び出し失敗時のログ回収とサンドボックス終了
 
-AI探索はVercel AI Gatewayのアカウント条件（無料クレジットを使うためのクレジットカード登録）が未充足だったため、計画開始時に `MODEL_PROVIDER_FAILED` で停止しました。キーの発行だけでは利用できない場合があるので、Gatewayの利用枠と請求設定も確認してください。その後、CodexのChatGPT認証を利用して、E2B内の `e2e explore` が3ステップすべて成功し、終了コード0で完了することを確認しました（1分47秒、上限3ステップで終了）。空入力・日本語検索・該当なしの表示と空白の境界値を確認し、検出された不具合は0件でした。認証キャッシュは実行時だけ配送し、OpenAI APIキーもVercel AI Gatewayも使用していません。結果回収とサンドボックス終了も確認済みです。
+AI探索はVercel AI Gatewayのアカウント条件（無料クレジットを使うためのクレジットカード登録）が未充足だったため、計画開始時に `MODEL_PROVIDER_FAILED` で停止しました。キーの発行だけでは利用できない場合があるので、Gatewayの利用枠と請求設定も確認してください。その後、CodexのChatGPT認証を利用して、E2B内の `e2e explore` が3ステップすべて成功し、終了コード0で完了することを確認しました（1分47秒、上限3ステップで終了）。空入力・日本語検索・該当なしの表示と空白の境界値を確認し、検出された不具合は0件でした。この過去の検証では認証キャッシュをコピーしました。現在のスクリプトはE2B内のデバイスコード認証へ変更しています（この認証フローでの通し実行は未検証）。OpenAI APIキーもVercel AI Gatewayも使用していません。結果回収とサンドボックス終了も確認済みです。
 
 Claude CodeとSlack経由のサブスク実行、および長期間の認証更新は未検証です。
 
