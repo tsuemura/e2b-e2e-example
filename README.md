@@ -114,6 +114,19 @@ Bun版のE2B環境にはNode.jsをインストールしません。テンプレ�
 
 Cloudflare CLIの手順は別で、Node.jsが必要です。上記のE2B・e2e・Codexの実行には使いません。
 
+## Bunで認証方法を選んで実行する
+
+`build-template-bun.mts` でテンプレートを作成した後、どちらかを実行します。
+
+```bash
+bun run run-explore-bun.mts gateway
+bun run run-explore-bun.mts codex
+```
+
+`gateway` は `.env` の `AI_GATEWAY_API_KEY` と `E2E_MODEL` をE2Bへ渡します。`codex` はE2B内でデバイスコード認証を開始するので、表示されたURLでコードを入力してください。結果は `artifacts/gateway-<時刻>/` または `artifacts/codex-<時刻>/` に保存します。
+
+Gateway分岐はE2B内のアプリ起動・モデル呼び出し・ログ回収・終了を確認しました。アカウントのカード登録条件で `MODEL_PROVIDER_FAILED` となるため、探索完了は未確認です。Codexのデバイス認証による探索は前述の専用スクリプトで確認済みです。
+
 ## ローカル確認（APIキー不要）
 
 ```bash
