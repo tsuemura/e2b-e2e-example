@@ -1,5 +1,7 @@
 # E2Bでe2e exploreを動かす
 
+TodoMVCを使うハンズオンの完成例は [handson/](handson/) にあります。以下は従来の本の検索アプリを使った検証例です。
+
 Webアプリ・e2e・Chromiumを同じE2Bサンドボックスに置き、ビルド済みアプリを探索するサンプルです。Slackから呼び出すCloudflare Workers版も含みます。
 
 ```text

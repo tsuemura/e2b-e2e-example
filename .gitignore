@@ -10,3 +10,5 @@ dist/
 .dev.vars*
 .codex/
 **/auth.json
+
+handson/todomvc

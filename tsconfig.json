@@ -11,6 +11,7 @@
   },
   "include": [
     "*.mts",
+    "handson/*.mts",
     "demo/e2e.config.ts",
     "demo/tests/*.ts"
   ]
