@@ -12,3 +12,5 @@ dist/
 **/auth.json
 
 handson/todomvc
+
+.sandbox-id
