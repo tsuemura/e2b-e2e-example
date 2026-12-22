@@ -1,6 +1,8 @@
 # E2Bでe2e exploreを動かす
 
-公式の `e2bBrowsers()` 連携を使うハンズオンの完成例は [official-integration/](official-integration/) にあります。手元でe2eとCodexを動かし、E2BのChromiumから公開TodoMVCを探索します。
+e2e・Codex・ChromiumをE2B内で動かし、外部の公開TodoMVCを探索するハンズオンの完成例は [remote-runner/](remote-runner/) にあります。
+
+ブラウザだけをE2Bに置き、e2eとCodexを手元で動かす公式連携の例は [official-integration/](official-integration/) にあります。
 
 以下は従来の本の検索アプリを使った検証例です。アプリ・e2e・CodexもE2B内に配置する旧ハンズオンは [handson/](handson/) に残しています。
 
