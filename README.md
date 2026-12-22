@@ -1,6 +1,8 @@
 # E2Bでe2e exploreを動かす
 
-TodoMVCを使うハンズオンの完成例は [handson/](handson/) にあります。以下は従来の本の検索アプリを使った検証例です。
+公式の `e2bBrowsers()` 連携を使うハンズオンの完成例は [official-integration/](official-integration/) にあります。手元でe2eとCodexを動かし、E2BのChromiumから公開TodoMVCを探索します。
+
+以下は従来の本の検索アプリを使った検証例です。アプリ・e2e・CodexもE2B内に配置する旧ハンズオンは [handson/](handson/) に残しています。
 
 Webアプリ・e2e・Chromiumを同じE2Bサンドボックスに置き、ビルド済みアプリを探索するサンプルです。Slackから呼び出すCloudflare Workers版も含みます。
 
@@ -21,7 +23,7 @@ Webアプリ・e2e・Chromiumを同じE2Bサンドボックスに置き、ビル
 
 E2BとAIモデルの料金は別々に発生します。探索は最大3ステップ・5分、サンドボックスは15分に制限しています。
 
-## 1. セットアップ
+## セットアップ
 
 ```bash
 git clone https://github.com/tsuemura/e2b-e2e-example.git
@@ -33,7 +35,7 @@ cp .env.example .env
 
 `.env` の `E2B_API_KEY` と `AI_GATEWAY_API_KEY` を入力します。`.env` は公開・コミットしません。`E2E_MODEL` は自分のGatewayで利用可能なモデルIDに変更できます。
 
-## 2. E2Bの接続を確認
+## E2Bの接続を確認
 
 ```bash
 npm run verify:e2b
@@ -41,7 +43,7 @@ npm run verify:e2b
 
 `hello from e2b` と `Sandbox terminated` が表示されれば接続と終了処理を確認できています。
 
-## 3. テンプレートをビルド
+## テンプレートをビルド
 
 ```bash
 npm run build:template
@@ -49,7 +51,7 @@ npm run build:template
 
 Node.js 24、npm依存関係、ChromiumとOSライブラリを用意し、検索アプリをビルドします。テンプレート名は `e2e-explore-demo`。モデルキーはテンプレートへコピーしません。アプリや設定を変えたら再ビルドしてください。
 
-## 4. 探索を実行
+## 探索を実行
 
 ```bash
 npm run explore -- '本の検索を操作し、空入力や日本語入力、該当なしの表示に不具合がないか調べて'
@@ -57,7 +59,7 @@ npm run explore -- '本の検索を操作し、空入力や日本語入力、該
 
 e2eがプレビューサーバーを起動し、同じ環境のChromiumから `http://127.0.0.1:4173` を操作します。この構成では `e2bBrowsers()` は不要です。
 
-## 5. 結果を見る
+## 結果を見る
 
 実行ごとに表示される `artifacts/<時刻>/result.tgz` を展開します。
 

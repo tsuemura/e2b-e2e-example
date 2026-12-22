@@ -1,0 +1,14 @@
+{
+  "name": "e2b-e2e-official-integration",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "e2e": "0.26.1",
+    "@e2e-dev/web": "0.17.2",
+    "@e2e-dev/e2b": "0.0.5",
+    "e2b": "2.68.0",
+    "@e2e-dev/acp": "0.1.5",
+    "@agentclientprotocol/codex-acp": "2.16.1",
+    "@openai/codex": "0.179.0"
+  }
+}
