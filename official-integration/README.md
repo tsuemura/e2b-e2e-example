@@ -45,6 +45,20 @@ cat artifacts/report/summary.md
 
 `app.url` を変更する場合はE2Bからアクセスできる公開URLを指定してください。手元の `localhost` にはアクセスできません。終了コード1は不具合の検出でも返ります。レポートを確認してください。
 
+## 成功したステップのスクリーンショットも保存する
+
+`e2e.screenshots.config.ts` は、Codexの各操作ステップが終わった時点の画面をPNGで保存します。保存にはe2eの `observe({ pixels: true })` と `attachScreenshot()` を使い、`report.json` の成果物一覧にも登録します。
+
+```bash
+bunx --bun e2e explore 'タスクを2件追加し、片方を完了にして、表示と未完了件数が正しいか確認して' --config e2e.screenshots.config.ts --target e2b-web --max-steps 1 --timeout 300000 --output artifacts/screenshots-report
+```
+
+`artifacts/screenshots-report/results/` にPNGと `trace.md` が保存されます。通常の設定では、成功した探索の画面が自動で保存されるとは限りません。
+
+実際に生成された [レポート一式](sample-output/) を保存しています。スクリーンショット付きの再実行は1ステップ成功、終了コード0、所要時間1分47秒でした。
+
+![タスク2件のうち1件が完了したTodoMVC](sample-output/results/explore-2-736046c75658b862/attempt-1/after-step.png)
+
 ## 検証
 
 2026年12月22日、Bun 1.4.5と実アカウントでテンプレート作成から探索、レポート出力、サンドボックス解放まで確認しました。ChatGPTでログイン済みの手元のCodexを使用しました。タスクの追加・完了・削除、フィルター内の操作の2ステップが成功し、検出された不具合は0件、終了コードは0でした。所要時間は3分19秒で、終了理由は時間予算到達です。上限3ステップのうち3ステップ目は未実行です。

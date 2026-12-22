@@ -1,0 +1,643 @@
+{
+  "schemaVersion": "report-1",
+  "run": {
+    "id": "01a29b23-29a9-7357-bdb9-5d68486944ca",
+    "specVersion": "0.1",
+    "runner": {
+      "name": "e2e",
+      "version": "0.26.1"
+    },
+    "status": "passed",
+    "exitCode": 0,
+    "startedAt": "2026-12-22T00:25:10.436Z",
+    "finishedAt": "2026-12-22T00:26:57.875Z",
+    "durationMs": 107439,
+    "project": {
+      "id": "e2b-e2e-official-integration",
+      "configDigest": "749964e93e2fa6714733f71bb0e58f297ac7243ef52d5b6b2bd1485ec4d3338a"
+    },
+    "environment": {
+      "ci": false,
+      "trustNoticeShown": false,
+      "os": "darwin 25.5.0",
+      "arch": "arm64",
+      "runtime": "bun v1.4.5"
+    },
+    "vcs": {
+      "commit": "45f691e469b258c05f482484baf6b3fe91d2ad5b",
+      "branch": "main",
+      "dirty": false
+    },
+    "targets": [
+      {
+        "id": "e2b-web",
+        "index": 0,
+        "platform": "web",
+        "baseOrigin": "https://todomvc.com",
+        "environment": "production",
+        "engine": {
+          "name": "web",
+          "version": "0.17.2",
+          "spiVersion": 1
+        },
+        "capabilities": [
+          "actions",
+          "artifacts",
+          "browser",
+          "computed-style",
+          "keyboard",
+          "location",
+          "observation",
+          "pointer",
+          "state",
+          "viewport-intersection"
+        ],
+        "artifactCapabilities": [
+          "screenshot",
+          "video"
+        ],
+        "stateCapability": true
+      }
+    ],
+    "serialGroups": [],
+    "results": [
+      {
+        "id": "736046c75658b862c0f1446181454d17d3884beb9505f2d25daedd27878a5a65",
+        "testId": "explore::%E3%82%BF%E3%82%B9%E3%82%AF%E3%82%922%E4%BB%B6%E8%BF%BD%E5%8A%A0%E3%81%97%E3%80%81%E7%89%87%E6%96%B9%E3%82%92%E5%AE%8C%E4%BA%86%E3%81%AB%E3%81%97%E3%81%A6%E3%80%81%E8%A1%A8%E7%A4%BA%E3%81%A8%E6%9C%AA%E5%AE%8C%E4%BA%86%E4%BB%B6%E6%95%B0%E3%81%8C%E6%AD%A3%E3%81%97%E3%81%84%E3%81%8B%E7%A2%BA%E8%AA%8D%E3%81%97%E3%81%A6",
+        "kind": "test",
+        "declarationIndex": 0,
+        "titlePath": [
+          "タスクを2件追加し、片方を完了にして、表示と未完了件数が正しいか確認して"
+        ],
+        "file": "explore",
+        "source": {
+          "file": "explore",
+          "line": 1,
+          "column": 1
+        },
+        "targetId": "e2b-web",
+        "platform": "web",
+        "agent": "default",
+        "repeat": 0,
+        "tags": [],
+        "selected": true,
+        "status": "passed",
+        "attempts": [
+          {
+            "id": "01a29b23-482b-7734-b2d6-d81c7b2c4bed",
+            "index": 0,
+            "status": "passed",
+            "startedAt": "2026-12-22T00:25:10.443Z",
+            "durationMs": 106774,
+            "artifacts": [
+              {
+                "id": "01a29b23-482b-7734-b2d6-d81c7b2c4bed:artifact:0",
+                "kind": "screenshot",
+                "mediaType": "image/png",
+                "redaction": "complete",
+                "producer": {
+                  "kind": "step",
+                  "stepId": "01a29b23-482b-7734-b2d6-d81c7b2c4bed:2"
+                },
+                "path": "explore-2-736046c75658b862/attempt-1/after-step.png",
+                "size": 39948,
+                "sha256": "0a7c604b7783d34c312b8e95e508b49e65a6d86a8e06cbcf9c4ae43d422dde6e"
+              }
+            ],
+            "secondaryErrors": [],
+            "cleanup": "complete",
+            "environment": {
+              "browser": "chromium 159.0.8154.6",
+              "user agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+            },
+            "steps": [
+              {
+                "id": "01a29b23-482b-7734-b2d6-d81c7b2c4bed:0",
+                "index": 0,
+                "kind": "app",
+                "api": "app.open",
+                "label": "/",
+                "status": "passed",
+                "startedAt": "2026-12-22T00:25:11.982Z",
+                "durationMs": 2335,
+                "events": [],
+                "artifacts": [],
+                "source": {
+                  "file": "unknown",
+                  "line": 1,
+                  "column": 1
+                }
+              },
+              {
+                "id": "01a29b23-482b-7734-b2d6-d81c7b2c4bed:1",
+                "index": 1,
+                "kind": "agent",
+                "api": "agent.extract",
+                "label": "Plan the next step of an exploratory test run, or finish it.\n\nGoal: タスクを2件追加し、片方を完了にして、表示と未完了件数が正しいか確認して\nBudget: 0 of 1 steps used, about 5 minute(s) left.\n\nSteps so far:\n(none yet: this is the first step)\n\nFindings so far:\n(none yet)\n\nDecide from the goal, the steps so far, and the current screen:\n- \"step\": the next exploration charter. \"title\" names the area or flow, and the lens once one applies, in a few\n  words. \"instruction\" is a concrete, self-contained charter for an agent that sees only the screen and that text:\n  which flow to exercise, what inputs to try, what to check. One flow or screen per step, sized for five to fifteen\n  actions; split anything bigger.\n  Ask the agent to interact, not only to look: submit forms with made-up test data, save and revisit,\n  sign in with the accounts listed above (or made-up credentials when none are configured), act on a non-first item of a list. Prefer breadth: touch the main\n  flows the goal names before drilling deeper into one. Once each flow has a step, return to them with a new lens\n  per step: edge-case inputs; filters, sorting, and search combined; state after reload or across screens that show the same data. Do not repeat a lens a passed step already used on that flow, and\n  never plan a step to re-confirm a finding already recorded above. When a step ended at its limit, continue where\n  it stopped or move on. When a step summary mentions something odd that is not among the findings, spend the next\n  step confirming it. When a finding names a control or behavior that other screens offer too (the same sort,\n  filter, form, or count elsewhere), plan a step that checks those screens for it.\n- \"finish\": nothing new is reachable, or every flow the goal names has been through every lens above that applies\n  to it. While time is left, a flow that passed without findings is worth another lens, not a finish. \"summary\" is\n  the closing assessment.\n  The assessment is two to four plain sentences for the person reading the terminal, where the steps and the findings\n  are already listed above it. Do not list or count the findings again. Say: your verdict on the goal in one sentence;\n  what the goal names that was not reached or not fully exercised, and why; and which one or two flows are most worth\n  turning into scripted tests. Name screens and controls as the app names them; no headings, bullets, or markdown.\nRespond with every field present: {\"decision\": \"step\", \"title\": \"...\", \"instruction\": \"...\", \"summary\": \"\"} or {\"decision\": \"finish\", \"title\": \"\", \"instruction\": \"\", \"summary\": \"...\"}.",
+                "status": "passed",
+                "startedAt": "2026-12-22T00:25:14.329Z",
+                "durationMs": 15113,
+                "events": [
+                  {
+                    "kind": "observation",
+                    "startedAt": "2026-12-22T00:25:14.338Z",
+                    "durationMs": 728,
+                    "status": "passed",
+                    "bytes": 641,
+                    "count": 14
+                  },
+                  {
+                    "kind": "model",
+                    "startedAt": "2026-12-22T00:25:15.067Z",
+                    "durationMs": 9010,
+                    "status": "failed",
+                    "name": "agent-extract-2",
+                    "code": "MODEL_OUTPUT_INVALID",
+                    "detail": "agent-extract-2: response is not an agent-extract-2 object with found, value, and missing"
+                  },
+                  {
+                    "kind": "schema",
+                    "startedAt": "2026-12-22T00:25:24.078Z",
+                    "durationMs": 0,
+                    "status": "failed",
+                    "name": "agent-extract-2",
+                    "code": "MODEL_OUTPUT_INVALID"
+                  },
+                  {
+                    "kind": "model",
+                    "startedAt": "2026-12-22T00:25:24.078Z",
+                    "durationMs": 5363,
+                    "status": "passed",
+                    "name": "agent-extract-2",
+                    "count": 13716,
+                    "inputTokens": 13508,
+                    "outputTokens": 208
+                  }
+                ],
+                "agent": "default",
+                "artifacts": [],
+                "metrics": {
+                  "modelCalls": 2,
+                  "actionSteps": 0,
+                  "observationBytes": 641,
+                  "contextBytes": 0,
+                  "ledgerBytes": 0
+                },
+                "model": {
+                  "provider": "@agentclientprotocol/codex-acp",
+                  "model": "gpt-6.1-sol",
+                  "endpoint": "local",
+                  "adapterVersion": "executor/1",
+                  "policyVersion": "policy-0.3",
+                  "calls": 2,
+                  "tokenAccounting": "adapter-upper-bound",
+                  "inputTokens": 13508,
+                  "outputTokens": 208,
+                  "peakTokensPerCall": 13716,
+                  "cacheReadTokens": 11645,
+                  "cacheWriteTokens": 0
+                },
+                "observationRevision": "b1",
+                "screen": {
+                  "location": "https://todomvc.com/examples/vue/dist/#/",
+                  "nodes": 14,
+                  "changes": []
+                },
+                "source": {
+                  "file": "unknown",
+                  "line": 1,
+                  "column": 1
+                }
+              },
+              {
+                "id": "01a29b23-482b-7734-b2d6-d81c7b2c4bed:2",
+                "index": 2,
+                "kind": "agent",
+                "api": "agent.act",
+                "label": "「What needs to be done?」に「牛乳を買う」を入力してEnterで追加し、続けて「本を返す」を追加する。2件の表示と未完了件数が2であることを確認する。2番目の「本を返す」のチェックボックスを操作し、そのタスクだけが完了表示になり、「牛乳を買う」は未完了、未完了件数は1になることを確認する。フィルターが表示されたらActive、Completedを順に選び、それぞれ対応する1件が表示されることを確認する。Allに戻し、再読み込みして2件の表示、完了状態、未完了件数が保持されることを確認する。",
+                "status": "passed",
+                "startedAt": "2026-12-22T00:25:29.443Z",
+                "durationMs": 82988,
+                "events": [
+                  {
+                    "kind": "observation",
+                    "startedAt": "2026-12-22T00:25:30.892Z",
+                    "durationMs": 1581,
+                    "status": "passed",
+                    "bytes": 641,
+                    "count": 14
+                  },
+                  {
+                    "kind": "engine",
+                    "startedAt": "2026-12-22T00:25:37.008Z",
+                    "durationMs": 2876,
+                    "status": "passed",
+                    "name": "type",
+                    "detail": "type \"牛乳を買う\" into textbox \"What needs to be done?\""
+                  },
+                  {
+                    "kind": "observation",
+                    "startedAt": "2026-12-22T00:25:39.884Z",
+                    "durationMs": 1681,
+                    "status": "passed",
+                    "bytes": 665,
+                    "count": 14
+                  },
+                  {
+                    "kind": "engine",
+                    "startedAt": "2026-12-22T00:25:41.583Z",
+                    "durationMs": 2781,
+                    "status": "passed",
+                    "name": "press",
+                    "detail": "press \"Enter\" on textbox \"What needs to be done?\""
+                  },
+                  {
+                    "kind": "observation",
+                    "startedAt": "2026-12-22T00:25:44.364Z",
+                    "durationMs": 1568,
+                    "status": "passed",
+                    "bytes": 1134,
+                    "count": 29
+                  },
+                  {
+                    "kind": "engine",
+                    "startedAt": "2026-12-22T00:25:49.343Z",
+                    "durationMs": 2291,
+                    "status": "passed",
+                    "name": "type",
+                    "detail": "type \"本を返す\" into textbox \"What needs to be done?\""
+                  },
+                  {
+                    "kind": "observation",
+                    "startedAt": "2026-12-22T00:25:51.634Z",
+                    "durationMs": 1605,
+                    "status": "passed",
+                    "bytes": 1155,
+                    "count": 29
+                  },
+                  {
+                    "kind": "engine",
+                    "startedAt": "2026-12-22T00:25:53.250Z",
+                    "durationMs": 2563,
+                    "status": "passed",
+                    "name": "press",
+                    "detail": "press \"Enter\" on textbox \"What needs to be done?\""
+                  },
+                  {
+                    "kind": "observation",
+                    "startedAt": "2026-12-22T00:25:55.814Z",
+                    "durationMs": 1624,
+                    "status": "passed",
+                    "bytes": 1223,
+                    "count": 32
+                  },
+                  {
+                    "kind": "engine",
+                    "startedAt": "2026-12-22T00:25:59.199Z",
+                    "durationMs": 4835,
+                    "status": "passed",
+                    "name": "check",
+                    "detail": "check checkbox in \"本を返す\" (1 of 1)"
+                  },
+                  {
+                    "kind": "observation",
+                    "startedAt": "2026-12-22T00:26:04.034Z",
+                    "durationMs": 1579,
+                    "status": "passed",
+                    "bytes": 1291,
+                    "count": 34
+                  },
+                  {
+                    "kind": "navigation",
+                    "startedAt": "2026-12-22T00:26:09.800Z",
+                    "durationMs": 0,
+                    "status": "passed",
+                    "detail": "navigated to https://todomvc.com/examples/vue/dist/#/"
+                  },
+                  {
+                    "kind": "navigation",
+                    "startedAt": "2026-12-22T00:26:09.801Z",
+                    "durationMs": 0,
+                    "status": "passed",
+                    "detail": "navigated to https://todomvc.com/examples/vue/dist/#/active"
+                  },
+                  {
+                    "kind": "engine",
+                    "startedAt": "2026-12-22T00:26:07.155Z",
+                    "durationMs": 3744,
+                    "status": "passed",
+                    "name": "tap",
+                    "detail": "tap link \"Active\""
+                  },
+                  {
+                    "kind": "observation",
+                    "startedAt": "2026-12-22T00:26:10.899Z",
+                    "durationMs": 1691,
+                    "status": "passed",
+                    "bytes": 1168,
+                    "count": 30
+                  },
+                  {
+                    "kind": "navigation",
+                    "startedAt": "2026-12-22T00:26:16.507Z",
+                    "durationMs": 0,
+                    "status": "passed",
+                    "detail": "navigated to https://todomvc.com/examples/vue/dist/#/active"
+                  },
+                  {
+                    "kind": "navigation",
+                    "startedAt": "2026-12-22T00:26:16.510Z",
+                    "durationMs": 0,
+                    "status": "passed",
+                    "detail": "navigated to https://todomvc.com/examples/vue/dist/#/completed"
+                  },
+                  {
+                    "kind": "engine",
+                    "startedAt": "2026-12-22T00:26:14.056Z",
+                    "durationMs": 3544,
+                    "status": "passed",
+                    "name": "tap",
+                    "detail": "tap link \"Completed\""
+                  },
+                  {
+                    "kind": "observation",
+                    "startedAt": "2026-12-22T00:26:17.600Z",
+                    "durationMs": 1573,
+                    "status": "passed",
+                    "bytes": 1172,
+                    "count": 30
+                  },
+                  {
+                    "kind": "navigation",
+                    "startedAt": "2026-12-22T00:26:25.345Z",
+                    "durationMs": 0,
+                    "status": "passed",
+                    "detail": "navigated to https://todomvc.com/examples/vue/dist/#/completed"
+                  },
+                  {
+                    "kind": "navigation",
+                    "startedAt": "2026-12-22T00:26:25.347Z",
+                    "durationMs": 0,
+                    "status": "passed",
+                    "detail": "navigated to https://todomvc.com/examples/vue/dist/#/"
+                  },
+                  {
+                    "kind": "engine",
+                    "startedAt": "2026-12-22T00:26:22.869Z",
+                    "durationMs": 3575,
+                    "status": "passed",
+                    "name": "tap",
+                    "detail": "tap link \"All\""
+                  },
+                  {
+                    "kind": "observation",
+                    "startedAt": "2026-12-22T00:26:26.445Z",
+                    "durationMs": 1614,
+                    "status": "passed",
+                    "bytes": 1293,
+                    "count": 34
+                  },
+                  {
+                    "kind": "navigation",
+                    "startedAt": "2026-12-22T00:26:29.951Z",
+                    "durationMs": 0,
+                    "status": "passed",
+                    "detail": "navigated to https://todomvc.com/examples/vue/dist/#/"
+                  },
+                  {
+                    "kind": "engine",
+                    "startedAt": "2026-12-22T00:26:29.770Z",
+                    "durationMs": 923,
+                    "status": "passed",
+                    "name": "navigate",
+                    "detail": "navigate to \"/examples/vue/dist/#/\""
+                  },
+                  {
+                    "kind": "observation",
+                    "startedAt": "2026-12-22T00:26:30.693Z",
+                    "durationMs": 3252,
+                    "status": "passed",
+                    "bytes": 1293,
+                    "count": 34
+                  },
+                  {
+                    "kind": "observation",
+                    "startedAt": "2026-12-22T00:26:37.182Z",
+                    "durationMs": 4229,
+                    "status": "passed",
+                    "bytes": 1293,
+                    "count": 34
+                  },
+                  {
+                    "kind": "policy",
+                    "startedAt": "2026-12-22T00:26:41.451Z",
+                    "durationMs": 0,
+                    "status": "passed",
+                    "name": "vision.pixels",
+                    "decision": "allowed"
+                  },
+                  {
+                    "kind": "model",
+                    "startedAt": "2026-12-22T00:25:32.474Z",
+                    "durationMs": 75586,
+                    "status": "passed",
+                    "name": "executor",
+                    "count": 212852,
+                    "inputTokens": 212135,
+                    "outputTokens": 717
+                  },
+                  {
+                    "kind": "observation",
+                    "startedAt": "2026-12-22T00:26:48.062Z",
+                    "durationMs": 4349,
+                    "status": "passed",
+                    "bytes": 1293,
+                    "count": 34
+                  }
+                ],
+                "agent": "default",
+                "artifacts": [
+                  "01a29b23-482b-7734-b2d6-d81c7b2c4bed:artifact:0"
+                ],
+                "metrics": {
+                  "modelCalls": 1,
+                  "actionSteps": 9,
+                  "observationBytes": 1293,
+                  "contextBytes": 0,
+                  "ledgerBytes": 307,
+                  "pixelBytes": 39948
+                },
+                "model": {
+                  "provider": "@agentclientprotocol/codex-acp",
+                  "model": "gpt-6.1-sol",
+                  "endpoint": "provider-default",
+                  "adapterVersion": "executor/codex@1",
+                  "policyVersion": "codex/1",
+                  "calls": 1,
+                  "tokenAccounting": "provider",
+                  "inputTokens": 212135,
+                  "outputTokens": 717,
+                  "peakTokensPerCall": 212852,
+                  "cacheReadTokens": 198233,
+                  "cacheWriteTokens": 0
+                },
+                "observationRevision": "b27",
+                "explanation": "「牛乳を買う」「本を返す」をEnterで追加し未完了2件を確認。2番目だけを完了にして未完了1件、ActiveとCompletedがそれぞれ対応する1件だけを表示することを確認。Allに戻して同じURLを再読み込み後も2件と完了状態、未完了1件が保持され、画面でも取り消し線を確認。欠陥なし。",
+                "visionInput": true,
+                "screen": {
+                  "location": "https://todomvc.com/examples/vue/dist/#/",
+                  "nodes": 34,
+                  "since": 1,
+                  "changes": [
+                    "added main",
+                    "added checkbox \"❯ Toggle All Input\"",
+                    "added text=\"Toggle All Input\"",
+                    "added list",
+                    "added listitem \"牛乳を買う\"",
+                    "added checkbox",
+                    "added text=\"牛乳を買う\"",
+                    "added listitem \"本を返す ×\"",
+                    "added checkbox [checked]",
+                    "added text=\"本を返す\"",
+                    "added button \"×\"",
+                    "added text=\"1 item left\""
+                  ],
+                  "more": 8
+                },
+                "source": {
+                  "file": "unknown",
+                  "line": 1,
+                  "column": 1
+                }
+              },
+              {
+                "id": "01a29b23-482b-7734-b2d6-d81c7b2c4bed:3",
+                "index": 3,
+                "kind": "agent",
+                "api": "agent.extract",
+                "label": "Finish an exploratory test run with your overall assessment.\n\nGoal: タスクを2件追加し、片方を完了にして、表示と未完了件数が正しいか確認して\nBudget: 1 of 1 steps used, about 3 minute(s) left.\n\nSteps so far:\n1. [passed] タスク追加・完了と未完了件数 — 「牛乳を買う」「本を返す」をEnterで追加し未完了2件を確認。2番目だけを完了にして未完了1件、ActiveとCompletedがそれぞれ対応する1件だけを表示することを確認。Allに戻して同じURLを再読み込み後も2件と完了状態、未完了1件が保持され、画面でも取り消し線を確認。欠陥なし。\n\nFindings so far:\n(none yet)\n\nThe run must end now: the step limit of 1 is reached.\nRespond with {\"decision\": \"finish\", \"title\": \"\", \"instruction\": \"\", \"summary\": \"...\"}: the closing assessment.\nThe assessment is two to four plain sentences for the person reading the terminal, where the steps and the findings\nare already listed above it. Do not list or count the findings again. Say: your verdict on the goal in one sentence;\nwhat the goal names that was not reached or not fully exercised, and why; and which one or two flows are most worth\nturning into scripted tests. Name screens and controls as the app names them; no headings, bullets, or markdown.",
+                "status": "passed",
+                "startedAt": "2026-12-22T00:26:52.433Z",
+                "durationMs": 4595,
+                "events": [
+                  {
+                    "kind": "observation",
+                    "startedAt": "2026-12-22T00:26:52.433Z",
+                    "durationMs": 744,
+                    "status": "passed",
+                    "bytes": 1293,
+                    "count": 34
+                  },
+                  {
+                    "kind": "model",
+                    "startedAt": "2026-12-22T00:26:53.177Z",
+                    "durationMs": 3850,
+                    "status": "passed",
+                    "name": "agent-extract-2",
+                    "count": 15123,
+                    "inputTokens": 14993,
+                    "outputTokens": 130
+                  },
+                  {
+                    "kind": "navigation",
+                    "startedAt": "2026-12-22T00:26:57.212Z",
+                    "durationMs": 0,
+                    "status": "passed",
+                    "detail": "a background tab navigated to https://todomvc.com/examples/vue/dist/#/"
+                  }
+                ],
+                "agent": "default",
+                "artifacts": [],
+                "metrics": {
+                  "modelCalls": 1,
+                  "actionSteps": 0,
+                  "observationBytes": 1293,
+                  "contextBytes": 0,
+                  "ledgerBytes": 0
+                },
+                "model": {
+                  "provider": "@agentclientprotocol/codex-acp",
+                  "model": "gpt-6.1-sol",
+                  "endpoint": "local",
+                  "adapterVersion": "executor/1",
+                  "policyVersion": "policy-0.3",
+                  "calls": 1,
+                  "tokenAccounting": "provider",
+                  "inputTokens": 14993,
+                  "outputTokens": 130,
+                  "peakTokensPerCall": 15123,
+                  "cacheReadTokens": 13505,
+                  "cacheWriteTokens": 0
+                },
+                "observationRevision": "b28",
+                "screen": {
+                  "location": "https://todomvc.com/examples/vue/dist/#/",
+                  "nodes": 34,
+                  "since": 2,
+                  "changes": []
+                },
+                "source": {
+                  "file": "unknown",
+                  "line": 1,
+                  "column": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "errors": [],
+    "summary": {
+      "discovered": 1,
+      "selected": 1,
+      "executed": 1,
+      "passed": 1,
+      "failed": 0,
+      "interrupted": 0,
+      "flaky": 0,
+      "skipped": 0
+    },
+    "limits": {
+      "maxAgentContextBytes": 16384,
+      "maxLedgerBytes": 8192,
+      "maxObservationBytes": 262144,
+      "maxEventsPerStep": 1000,
+      "maxModelTokensPerCall": 64000
+    },
+    "usage": {
+      "discoveredResults": 1,
+      "maxAgentContextBytes": 0,
+      "maxLedgerBytes": 307,
+      "maxObservationBytes": 1293,
+      "artifactBytes": 39948,
+      "downloads": 0,
+      "events": 37,
+      "modelTokens": 241691,
+      "maxModelCallsInStep": 2,
+      "maxActionStepsInStep": 9,
+      "modelCachedTokens": 223383
+    },
+    "explore": {
+      "goal": "タスクを2件追加し、片方を完了にして、表示と未完了件数が正しいか確認して",
+      "budgets": {
+        "maxSteps": 1,
+        "timeoutMs": 300000
+      },
+      "ended": "step-limit",
+      "summary": "タスク2件の追加と片方の完了操作に対して、表示と未完了件数が正しいことを確認できました。目標に含まれる未確認項目はなく、再読み込み後の状態保持も確認済みです。「What needs to be done?」からの追加と完了操作による件数更新、およびAll・Active・Completedの表示切り替えを自動テストにする価値があります。",
+      "steps": [
+        {
+          "index": 1,
+          "title": "タスク追加・完了と未完了件数",
+          "instruction": "「What needs to be done?」に「牛乳を買う」を入力してEnterで追加し、続けて「本を返す」を追加する。2件の表示と未完了件数が2であることを確認する。2番目の「本を返す」のチェックボックスを操作し、そのタスクだけが完了表示になり、「牛乳を買う」は未完了、未完了件数は1になることを確認する。フィルターが表示されたらActive、Completedを順に選び、それぞれ対応する1件が表示されることを確認する。Allに戻し、再読み込みして2件の表示、完了状態、未完了件数が保持されることを確認する。",
+          "status": "passed",
+          "summary": "「牛乳を買う」「本を返す」をEnterで追加し未完了2件を確認。2番目だけを完了にして未完了1件、ActiveとCompletedがそれぞれ対応する1件だけを表示することを確認。Allに戻して同じURLを再読み込み後も2件と完了状態、未完了1件が保持され、画面でも取り消し線を確認。欠陥なし。",
+          "startedAt": "2026-12-22T00:25:29.443Z",
+          "durationMs": 82989
+        }
+      ],
+      "findings": []
+    }
+  }
+}
